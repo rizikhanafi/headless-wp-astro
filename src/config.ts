@@ -30,8 +30,8 @@ export const config = {
   ],
 
   heroSlides: [
-    { src: '/assets/images/cakery.png', label: 'UI/UX Design', slug: 'ui-ux-design' },
-    { src: '/assets/images/svelted.png', label: 'Web Development', slug: 'web-development' },
+    { src: '/assets/images/cakery.png', label: 'UI/UX Design', slug: 'mobile-apps' },
+    { src: '/assets/images/svelted.png', label: 'Web Development', slug: 'web-applications' },
   ],
 
   postsPerPage: Number(env.WP_POSTS_PER_PAGE) || 7,

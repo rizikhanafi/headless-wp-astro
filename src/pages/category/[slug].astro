@@ -1,0 +1,44 @@
+---
+import { getCategories, getPostsByCategory } from '../../lib/wordpress';
+import type { ContentItem, Term } from '../../lib/types';
+import Base from '../../layouts/Base.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+export async function getStaticPaths() {
+  const categories = await getCategories();
+  return Promise.all(
+    categories.map(async (term) => {
+      const { posts } = await getPostsByCategory(term.slug);
+      return {
+        params: { slug: term.slug },
+        props: { term, posts },
+      };
+    }),
+  );
+}
+
+interface Props {
+  term: Term;
+  posts: ContentItem[];
+}
+
+const { term, posts } = Astro.props;
+---
+
+<Base title={term.name} description={term.description}>
+  <main class="wp-block-group mp-blog">
+    <div class="wp-block-group mp-blog__inner">
+      <p class="has-muted-color has-text-color mp-blog__eyebrow js-reveal">Category</p>
+      <h1 class="wp-block-heading mp-blog__title js-split-heading">{term.name}</h1>
+      {term.description && (
+        <p class="has-muted-color has-text-color mp-blog__intro js-reveal">{term.description}</p>
+      )}
+      <div class="wp-block-query mp-blog__query">
+        <div class="wp-block-post-template mp-blog__list">
+          {posts.map((post) => <BlogCard post={post} />)}
+        </div>
+        {posts.length === 0 && <p>No posts in this category.</p>}
+      </div>
+    </div>
+  </main>
+</Base>

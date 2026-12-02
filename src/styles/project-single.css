@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Single project — minimal reading layout
+   ========================================================================== */
+
+.mp-single {
+	margin: 0;
+	padding: clamp(7rem, 11vw, 9rem) clamp(1.5rem, 5vw, 4rem) clamp(5rem, 9vw, 8rem);
+	background: #F5F5F0;
+	color: #2B2B2B;
+}
+
+.mp-single__inner {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.mp-single__back {
+	margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+.mp-single__back a {
+	color: #6F6F66;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color 0.35s ease;
+}
+
+.mp-single__back a:hover,
+.mp-single__back a:focus-visible {
+	color: #C2A68C;
+}
+
+.mp-single__type {
+	margin: 0 0 1rem;
+	color: #C2A68C;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mp-single__type a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mp-single__title {
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(2.5rem, 6vw, 5rem);
+	font-weight: 600;
+	letter-spacing: -0.05em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.mp-single__media {
+	margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+.mp-single__media img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 72vh;
+	object-fit: cover;
+	background: #E8E8E1;
+}
+
+.mp-single__body {
+	max-width: 720px;
+	margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 1rem;
+	line-height: 1.8;
+}
+
+.mp-single__body p {
+	margin: 0 0 1.6rem;
+}
+
+.mp-single__body h2,
+.mp-single__body h3 {
+	margin: 2.5rem 0 1rem;
+	font-family: 'Manrope', sans-serif;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+}
+
+.mp-single__body h2 {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.mp-single__body h3 {
+	font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.mp-single__body a {
+	color: #C2A68C;
+}
+
+.mp-single__nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	margin-top: clamp(3rem, 6vw, 5rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid #D9D9CF;
+}
+
+.mp-single__nav .wp-block-post-navigation-link {
+	max-width: 45%;
+}
+
+.mp-single__nav .wp-block-post-navigation-link a {
+	color: #2B2B2B;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.85rem;
+	text-decoration: none;
+	transition: color 0.35s ease;
+}
+
+.mp-single__nav .wp-block-post-navigation-link a:hover {
+	color: #C2A68C;
+}
+
+.mp-single__nav .post-navigation-link__label {
+	display: block;
+	margin-bottom: 0.4rem;
+	color: #6F6F66;
+	font-size: 0.72rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.mp-single__nav .post-navigation-link-next {
+	margin-left: auto;
+	text-align: right;
+}
+
+@media (max-width: 600px) {
+	.mp-single__nav {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.mp-single__nav .wp-block-post-navigation-link {
+		max-width: 50%;
+	}
+
+	.mp-single__nav .post-navigation-link-next {
+		margin-left: auto;
+		text-align: right;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mp-single__back a,
+	.mp-single__nav a {
+		transition: none;
+	}
+}

@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Header — sticky left rail + hover-swapped full image background
+   ========================================================================== */
+
+.mp-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 100vh;
+	min-height: 100svh;
+	overflow: hidden;
+	background-color: #F5F5F0;
+	color: #2B2B2B;
+}
+
+/* Block themes add a default top margin to child blocks — reset it here. */
+.mp-header > .wp-block-group {
+	margin-top: 0;
+}
+
+/* Full-bleed image stack -------------------------------------------------- */
+.mp-media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	margin: 0;
+}
+
+.mp-media-layer {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	visibility: hidden;
+	will-change: opacity, transform;
+}
+
+.mp-media-layer.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+.mp-media-layer img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* Darkens the photo so white hover text stays readable. Hidden by default. */
+.mp-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	margin: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(20, 20, 20, 0.55) 0%,
+		rgba(20, 20, 20, 0.42) 30%,
+		rgba(20, 20, 20, 0.38) 100%
+	);
+	opacity: 0;
+	transition: opacity 0.6s ease;
+	pointer-events: none;
+}
+
+.mp-header.has-media .mp-scrim {
+	opacity: 1;
+}
+
+/* Menu -------------------------------------------------------------------- */
+.mp-nav-shell {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.mp-nav {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: center;
+}
+
+.mp-nav-item {
+	margin: 0 0 clamp(0.6rem, 1.6vw, 1.25rem);
+	padding: 0;
+}
+
+.mp-nav-item:last-child {
+	margin-bottom: 0;
+}
+
+.mp-nav a {
+	position: relative;
+	display: inline-block;
+	padding-bottom: 0.12em;
+	color: #2B2B2B;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(2rem, 4.6vw, 4.75rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	text-decoration: none;
+	transition: color 0.5s ease;
+}
+
+/* Static hairline underline, matching the skeleton. */
+.mp-nav a::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background: #D9D9CF;
+}
+
+/* White line sweeps in from the left on hover. */
+.mp-nav a::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: #FFFFFF;
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.mp-nav a:hover,
+.mp-nav a:focus-visible,
+.mp-nav a.is-active {
+	color: #FFFFFF;
+	outline: none;
+}
+
+.mp-nav a:hover::after,
+.mp-nav a:focus-visible::after,
+.mp-nav a.is-active::after {
+	transform: scaleX(1);
+}
+
+/* Keep every label legible over the dark scrim while a photo is showing. */
+.mp-header.has-media .mp-nav a {
+	color: rgba(255, 255, 255, 0.68);
+}
+
+.mp-header.has-media .mp-nav a::before {
+	background: rgba(255, 255, 255, 0.35);
+}
+
+.mp-header.has-media .mp-nav a:hover,
+.mp-header.has-media .mp-nav a:focus-visible,
+.mp-header.has-media .mp-nav a.is-active {
+	color: #FFFFFF;
+}
+
+/* Full-screen video section ------------------------------------------------ */
+.mp-video-section {
+	position: relative;
+	width: 100%;
+	height: 100vh;
+	height: 100svh;
+	margin: 0;
+	overflow: hidden;
+	background: #2B2B2B;
+}
+
+.mp-video {
+	display: block;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.mp-video video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+}
+
+/* Statement heading ------------------------------------------------------- */
+.mp-statement {
+	margin: 0;
+	padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+	background: #F5F5F0;
+	color: #2B2B2B;
+	margin-bottom: -40px;
+}
+
+.mp-statement__inner {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.mp-statement__title {
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(2.5rem, 7vw, 6rem);
+	font-weight: 600;
+	line-height: 1.05;
+	letter-spacing: -0.055em;
+	text-wrap: balance;
+}
+
+.mp-statement__title em {
+	color: #C2A68C;
+	font-style: normal;
+}
+
+.mp-statement__title-sub {
+	display: block;
+	max-width: 46ch;
+	margin: clamp(1rem, 2.5vw, 1.75rem) auto 0;
+	color: #6F6F66;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.42em;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+	.mp-statement {
+		padding: clamp(5rem, 18vw, 7rem) 1.5rem;
+	}
+}
+
+/* Block themes add a default top margin here — remove it so no strip shows. */
+.mp-main,
+.mp-footer {
+	margin: 0;
+}
+
+/* Small screens ------------------------------------------------------------ */
+@media (max-width: 700px) {
+	.mp-scrim {
+		background: rgba(20, 20, 20, 0.5);
+	}
+
+	.mp-nav a {
+		font-size: clamp(2rem, 9vw, 3.25rem);
+	}
+}
+
+/* Respect reduced-motion users: no JS animation is applied to these anyway. */
+@media (prefers-reduced-motion: reduce) {
+	.mp-nav a,
+	.mp-nav a::after,
+	.mp-scrim {
+		transition: none;
+	}
+}
+
+/* Editor preview: the block editor forces these groups to position:relative,
+   which collapses the full-bleed layers. Scoped so the front end is untouched. */
+.editor-styles-wrapper .mp-header,
+.editor-styles-wrapper .mp-video-section,
+.editor-styles-wrapper .mp-about-hero {
+	position: relative !important;
+	overflow: hidden !important;
+}
+
+.editor-styles-wrapper .mp-media,
+.editor-styles-wrapper .mp-media-layer,
+.editor-styles-wrapper .mp-scrim,
+.editor-styles-wrapper .mp-video,
+.editor-styles-wrapper .mp-about-hero__image {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+}
+
+.editor-styles-wrapper .mp-media-layer img,
+.editor-styles-wrapper .mp-video video,
+.editor-styles-wrapper .mp-about-hero__image img {
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+}

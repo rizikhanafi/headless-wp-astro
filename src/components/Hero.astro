@@ -1,0 +1,24 @@
+---
+import { config } from '../config';
+const slides = config.heroSlides;
+---
+
+<header class="wp-block-group alignfull mp-header js-header">
+  <div class="wp-block-group mp-media js-media">
+    {slides.map((slide, i) => (
+      <figure class:list={['wp-block-image', 'size-full', 'mp-media-layer', 'js-media-layer', i === 0 && 'is-active']}>
+        <img src={slide.src} alt="" />
+      </figure>
+    ))}
+  </div>
+  <div class="mp-scrim" aria-hidden="true"></div>
+  <div class="wp-block-group mp-nav-shell">
+    <ul class="wp-block-list mp-nav js-nav">
+      {slides.map((slide, i) => (
+        <li class="wp-block-list-item mp-nav-item js-nav-link" data-slide={i}>
+          <a href={`/portfolio#${slide.slug}`}>{slide.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

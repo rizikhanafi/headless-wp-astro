@@ -1,0 +1,36 @@
+---
+import { getPortfolio, getProjectTypes } from '../../lib/wordpress';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = await getPortfolio(50);
+const terms = await getProjectTypes();
+---
+
+<Base title="Portfolio" description="A collection of recent work.">
+  <main class="wp-block-group mp-archive">
+    <div class="wp-block-group mp-archive__inner">
+      <h1 class="wp-block-heading mp-archive__title js-reveal">What I have done</h1>
+      <p class="has-muted-color has-text-color mp-archive__intro js-reveal">
+        A collection of WordPress, Astro, and WooCommerce projects.
+      </p>
+
+      <div class="wp-block-group mp-archive__filters js-reveal">
+        <div class="wp-block-buttons mp-archive__filter js-archive-filter">
+          <div class="wp-block-button filter-all is-active"><a class="wp-block-button__link wp-element-button" href="#all">All</a></div>
+          {terms.map((term) => (
+            <div class:list={['wp-block-button', `filter-${term.slug}`]} id={term.slug}>
+              <a class="wp-block-button__link wp-element-button" href={`#${term.slug}`}>{term.name}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="wp-block-query alignfull mp-archive__query">
+        <div class="wp-block-post-template mp-archive__grid">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

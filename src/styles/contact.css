@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Contact — minimal inquiry form
+   ========================================================================== */
+
+.mp-contact {
+	margin: 0;
+	padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) clamp(6rem, 11vw, 9rem);
+	background: #F5F5F0;
+	color: #2B2B2B;
+}
+
+.mp-contact__inner {
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.mp-contact__title {
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(2.5rem, 6vw, 4.5rem);
+	font-weight: 600;
+	letter-spacing: -0.05em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.mp-contact__sub {
+	max-width: 42ch;
+	margin: clamp(1rem, 2vw, 1.5rem) auto 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.95rem;
+	line-height: 1.7;
+}
+
+.mp-contact__form {
+	margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+.mp-contact__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.mp-contact__row + .mp-contact__row {
+	margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mp-field {
+	display: block;
+}
+
+.mp-field--full {
+	margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mp-field__label {
+	display: block;
+	margin-bottom: 0.75rem;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mp-field__input {
+	display: block;
+	width: 100%;
+	padding: 0 0 0.9rem;
+	border: 0;
+	border-bottom: 1px solid #D9D9CF;
+	border-radius: 0;
+	background: transparent;
+	color: #2B2B2B;
+	font-family: 'Inter', sans-serif;
+	font-size: 1rem;
+	line-height: 1.5;
+	outline: none;
+	transition: border-color 0.4s ease;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.mp-field__input::placeholder {
+	color: #9A9A90;
+}
+
+.mp-field__input:focus {
+	border-bottom-color: #C2A68C;
+}
+
+.mp-field__textarea {
+	resize: vertical;
+	min-height: 5rem;
+}
+
+.mp-contact__actions {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.mp-contact__submit {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 0.95rem 1.75rem;
+	border: 1px solid #2B2B2B;
+	border-radius: 999px;
+	background: transparent;
+	color: #2B2B2B;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+.mp-contact__arrow {
+	font-size: 1rem;
+	line-height: 1;
+	transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.mp-contact__submit:hover,
+.mp-contact__submit:focus-visible {
+	background: #2B2B2B;
+	border-color: #2B2B2B;
+	color: #F5F5F0;
+}
+
+.mp-contact__submit:hover .mp-contact__arrow,
+.mp-contact__submit:focus-visible .mp-contact__arrow {
+	transform: translate(3px, -3px);
+}
+
+.mp-contact__submit:focus-visible {
+	outline: 2px solid #C2A68C;
+	outline-offset: 4px;
+}
+
+.mp-contact__status {
+	margin: 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.85rem;
+	color: #6F6F66;
+}
+
+@media (max-width: 600px) {
+	.mp-contact__row {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.mp-contact__actions {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mp-contact__submit,
+	.mp-contact__arrow,
+	.mp-field__input {
+		transition: none;
+	}
+}

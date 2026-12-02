@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Portfolio archive — category filters + project grid
+   ========================================================================== */
+
+.mp-archive {
+	margin: 0;
+	padding: clamp(7rem, 12vw, 10rem) clamp(1.5rem, 5vw, 4rem) clamp(5rem, 9vw, 8rem);
+	background: #F5F5F0;
+	color: #2B2B2B;
+}
+
+.mp-archive__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.mp-archive__title {
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(2.5rem, 6vw, 4.5rem);
+	font-weight: 600;
+	letter-spacing: -0.05em;
+	line-height: 1.05;
+}
+
+.mp-archive__intro {
+	margin: clamp(0.75rem, 1.5vw, 1.25rem) 0 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.95rem;
+	line-height: 1.7;
+}
+
+.mp-archive__filters {
+	margin: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.mp-archive__filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: clamp(1rem, 2.5vw, 2rem);
+	padding-bottom: 1rem;
+	border-bottom: 1px solid #D9D9CF;
+}
+
+.mp-archive__filter .wp-block-button {
+	margin: 0;
+}
+
+.mp-archive__filter .wp-block-button__link {
+	display: inline-block;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: #6F6F66;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	line-height: 1.4;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color 0.35s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.mp-archive__filter .wp-block-button__link:hover,
+.mp-archive__filter .wp-block-button__link:focus-visible,
+.mp-archive__filter .wp-block-button.is-active .wp-block-button__link {
+	color: #C2A68C;
+}
+
+.mp-archive__filter .wp-block-button__link:focus-visible {
+	outline: 2px solid #C2A68C;
+	outline-offset: 4px;
+}
+
+.mp-archive__query {
+	margin: 0;
+}
+
+.mp-archive__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* Block themes add a 24px top margin to every post after the first. In a grid
+   that misaligns the rows, so reset it on the Query Loop items. */
+.mp-archive__grid > .wp-block-post {
+	margin: 0;
+}
+
+.mp-archive-card {
+	margin: 0;
+}
+
+.mp-archive-card__media {
+	display: block;
+	margin: 0;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	background: #E8E8E1;
+}
+
+.mp-archive-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-archive-card:hover .mp-archive-card__media img {
+	transform: scale(1.05);
+}
+
+.mp-archive-card__meta {
+	margin-top: 1rem;
+}
+
+.mp-archive-card__title {
+	margin: 0;
+	font-family: 'Manrope', sans-serif;
+	font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+}
+
+.mp-archive-card__title a {
+	color: #2B2B2B;
+	text-decoration: none;
+}
+
+.mp-archive-card__type {
+	margin-top: 0.4rem;
+	color: #6F6F66;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mp-archive-card__type a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mp-archive__pagination {
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (max-width: 900px) {
+	.mp-archive__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.mp-archive__grid {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+
+	.mp-archive-card__media {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mp-archive-card__media img,
+	.mp-archive__filter .wp-block-button__link {
+		transition: none;
+	}
+}

@@ -1,0 +1,21 @@
+---
+import { config } from '../config';
+
+interface Props {
+  siteName: string;
+}
+const { siteName } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="wp-block-group alignfull mp-footer">
+  <div class="wp-block-group mp-footer__inner">
+    <p class="mp-footer__copy"><a href="#" data-no-scroll>© {year} {siteName}. All rights reserved.</a></p>
+    <p class="mp-footer__top"><a href="#top">Back to top <span class="mp-footer__arrow" aria-hidden="true">↑</span></a></p>
+    <ul class="wp-block-list mp-footer__social">
+      {config.social.map((item) => (
+        <li><a href={item.url} target="_blank" rel="noopener noreferrer" data-no-scroll>{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</footer>

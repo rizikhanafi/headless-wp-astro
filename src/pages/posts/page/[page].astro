@@ -1,0 +1,46 @@
+---
+import { getPosts } from '../../../lib/wordpress';
+import Base from '../../../layouts/Base.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+
+export async function getStaticPaths() {
+  const { totalPages } = await getPosts({ page: 1 });
+  const paths = [];
+  for (let page = 2; page <= totalPages; page += 1) {
+    paths.push({ params: { page: String(page) }, props: { page } });
+  }
+  return paths;
+}
+
+interface Props {
+  page: number;
+}
+const { page } = Astro.props;
+const { items: posts, totalPages } = await getPosts({ page });
+---
+
+<Base title="Journal" description={`Journal — page ${page}.`}>
+  <main class="wp-block-group mp-blog">
+    <div class="wp-block-group mp-blog__inner">
+      <p class="has-muted-color has-text-color mp-blog__eyebrow js-reveal">Journal</p>
+      <h1 class="wp-block-heading mp-blog__title js-split-heading">Things I'm learning</h1>
+      <p class="has-muted-color has-text-color mp-blog__intro js-reveal">
+        Page {page} of {totalPages}.
+      </p>
+
+      <div class="wp-block-query mp-blog__query">
+        <div class="wp-block-post-template mp-blog__list">
+          {posts.map((post) => <BlogCard post={post} />)}
+        </div>
+        <nav class="mp-blog__pagination" aria-label="Pagination">
+          {page === 2 ? (
+            <a href="/posts">← First page</a>
+          ) : (
+            <a href={`/posts/page/${page - 1}`}>← Previous page</a>
+          )}
+          {page < totalPages && <a href={`/posts/page/${page + 1}`}>Next page →</a>}
+        </nav>
+      </div>
+    </div>
+  </main>
+</Base>

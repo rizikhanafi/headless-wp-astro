@@ -1,0 +1,62 @@
+---
+import { getAllPosts, formatDate } from '../../lib/wordpress';
+import type { ContentItem } from '../../lib/types';
+import RichContent from '../../components/RichContent.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts(100);
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      previous: index > 0 ? posts[index - 1] : null,
+      next: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: ContentItem;
+  previous: ContentItem | null;
+  next: ContentItem | null;
+}
+
+const { post, previous, next } = Astro.props;
+const date = formatDate(post.date);
+---
+
+<Base title={post.title} description={post.excerpt} image={post.image?.url}>
+  <main class="wp-block-group mp-single">
+    <div class="wp-block-group mp-single__inner">
+      <p class="mp-single__back"><a href="/posts">← Journal</a></p>
+      {post.terms.length > 0 && (
+        <div class="mp-single__type">
+          {post.terms.map((term, i) => (
+            <Fragment><a href={`/category/${term.slug}`}>{term.name}</a>{i < post.terms.length - 1 ? ', ' : ''}</Fragment>
+          ))}
+        </div>
+      )}
+      <h1 class="wp-block-heading mp-single__title">{post.title}</h1>
+      {date && <p class="mp-single__date">{date}</p>}
+      {post.image && (
+        <figure class="wp-block-image size-full mp-single__media">
+          <img
+            src={post.image.url}
+            srcset={post.image.srcset}
+            alt={post.image.alt || post.title}
+            width={post.image.width}
+            height={post.image.height}
+          />
+        </figure>
+      )}
+      <div class="wp-block-group mp-single__body">
+        <RichContent html={post.content} />
+      </div>
+      <div class="wp-block-group mp-single__nav">
+        {previous && <a class="mp-single__nav-button" href={previous.url} rel="prev">← Previous</a>}
+        {next && <a class="mp-single__nav-button" href={next.url} rel="next">Next →</a>}
+      </div>
+    </div>
+  </main>
+</Base>

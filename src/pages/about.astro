@@ -1,0 +1,38 @@
+---
+import { getPageBySlug } from '../lib/wordpress';
+import { config } from '../config';
+import RichContent from '../components/RichContent.astro';
+import Base from '../layouts/Base.astro';
+
+const about = await getPageBySlug('about');
+---
+
+<Base title={about?.title ?? 'About Us'} description={about?.excerpt}>
+  <main class="wp-block-group mp-about">
+    <section class="wp-block-group mp-about-hero">
+      <figure class="wp-block-image size-full mp-about-hero__image">
+        {about?.image && <img src={about.image.url} alt={about.image.alt} />}
+      </figure>
+      <div class="wp-block-group mp-about-hero__content">
+        <h1 class="wp-block-heading has-text-align-center mp-about-hero__title">
+          {about?.title ?? 'About Us'}
+        </h1>
+      </div>
+    </section>
+
+    <div class="wp-block-group mp-about__body">
+      {about?.content && (
+        <div class="mp-about__content">
+          <RichContent html={about.content} />
+        </div>
+      )}
+      <h2 class="wp-block-heading mp-about__heading">Find Me</h2>
+      <div class="mp-about__social">
+        {config.social.map((item) => (
+          <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
+        ))}
+      </div>
+      <p class="mp-about__closing">If you have something in mind, I would love to hear about it.</p>
+    </div>
+  </main>
+</Base>

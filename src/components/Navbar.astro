@@ -1,0 +1,55 @@
+---
+import { config } from '../config';
+
+interface Props {
+  siteName: string;
+  links?: Array<{ label: string; url: string; target?: string | null }>;
+}
+
+const { siteName, links = config.nav } = Astro.props;
+---
+
+<header class="wp-block-group alignfull mp-navbar js-navbar">
+  <div class="wp-block-group mp-navbar__inner">
+    <div class="wp-block-group mp-brand">
+      <svg class="mp-brand__mark" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false">
+        <rect x="0.9" y="0.9" width="32.2" height="32.2" rx="10" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="17" cy="17" r="7.2" stroke="currentColor" stroke-width="1.9" />
+        <circle cx="23.6" cy="23.6" r="1.7" fill="currentColor" class="mp-brand__dot" />
+      </svg>
+      <p class="mp-brand__name"><a href="/">{siteName}<span class="mp-brand__period">.</span></a></p>
+    </div>
+
+    <nav class="wp-block-group mp-navbar__nav" aria-label="Primary navigation">
+      <ul class="wp-block-list mp-navbar__links">
+        {links.map((item) => (
+          <li class="wp-block-list-item mp-navbar__link js-nav-item">
+            <a href={item.url} target={item.target ?? undefined} rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button class="mp-burger js-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mp-mobile-menu">
+      <span class="mp-burger__line"></span>
+      <span class="mp-burger__line"></span>
+    </button>
+
+    <div class="mp-mobile-menu js-mobile-menu" id="mp-mobile-menu" aria-hidden="true">
+      <nav class="mp-mobile-menu__nav" aria-label="Mobile navigation">
+        <ul class="mp-mobile-menu__links">
+          {links.map((item) => (
+            <li class="mp-mobile-menu__item js-mobile-item">
+              <a href={item.url}><span class="mp-mobile-menu__label">{item.label}</span></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mp-mobile-menu__foot js-mobile-foot">
+        {config.social.map((item) => (
+          <a href={item.url} target="_blank" rel="noopener noreferrer" data-no-scroll>{item.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>

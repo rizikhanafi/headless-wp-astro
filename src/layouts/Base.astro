@@ -1,0 +1,81 @@
+---
+import { getSiteInfo } from '../lib/wordpress';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import siteCss from '../styles/site.css?url';
+import navbarCss from '../styles/navbar.css?url';
+import headerCss from '../styles/header.css?url';
+import portfolioCss from '../styles/portfolio.css?url';
+import portfolioArchiveCss from '../styles/portfolio-archive.css?url';
+import blogCss from '../styles/blog.css?url';
+import pageCss from '../styles/page.css?url';
+import projectSingleCss from '../styles/project-single.css?url';
+import aboutCss from '../styles/about.css?url';
+import footerCss from '../styles/footer.css?url';
+import contentCss from '../styles/content.css?url';
+import lenisJs from '../scripts/vendor/lenis.min.js?url';
+import gsapJs from '../scripts/vendor/gsap.min.js?url';
+import scrollTriggerJs from '../scripts/vendor/ScrollTrigger.min.js?url';
+import mainJs from '../scripts/main.js?url';
+
+interface Props {
+  title: string;
+  description?: string | null;
+  image?: string | null;
+  canonical?: string | null;
+}
+
+const { title, description, image, canonical } = Astro.props;
+const site = await getSiteInfo();
+const fullTitle =
+  title === site.name || title === 'Home' || title.endsWith(` - ${site.name}`)
+    ? site.name
+    : `${title} - ${site.name}`;
+const pageDescription = description || site.description;
+const pageUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = image ? new URL(image, Astro.site ?? site.url).href : undefined;
+
+const styles = [
+  siteCss,
+  navbarCss,
+  headerCss,
+  portfolioCss,
+  portfolioArchiveCss,
+  blogCss,
+  pageCss,
+  projectSingleCss,
+  aboutCss,
+  footerCss,
+  contentCss,
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={pageUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+  </head>
+  <body id="top">
+    <Navbar siteName={site.name} />
+    <slot />
+    <Footer siteName={site.name} />
+
+    <script is:inline src={lenisJs}></script>
+    <script is:inline src={gsapJs}></script>
+    <script is:inline src={scrollTriggerJs}></script>
+    <script is:inline src={mainJs}></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { getPosts } from '../../lib/wordpress';
+import Base from '../../layouts/Base.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const { items: posts, totalPages } = await getPosts({ page: 1 });
+---
+
+<Base title="Journal" description="Notes on technology, design and the tools.">
+  <main class="wp-block-group mp-blog">
+    <div class="wp-block-group mp-blog__inner">
+      <p class="has-muted-color has-text-color mp-blog__eyebrow js-reveal">Journal</p>
+      <h1 class="wp-block-heading mp-blog__title js-split-heading">Things I'm learning</h1>
+      <p class="has-muted-color has-text-color mp-blog__intro js-reveal">
+        Notes on technology, design and the tools.
+      </p>
+
+      <div class="wp-block-query mp-blog__query">
+        <div class="wp-block-post-template mp-blog__list">
+          {posts.map((post) => <BlogCard post={post} />)}
+        </div>
+        {posts.length === 0 && <p>No posts yet.</p>}
+        <nav class="mp-blog__pagination" aria-label="Pagination">
+          {totalPages > 1 && <a href="/posts/page/2">Next page →</a>}
+        </nav>
+      </div>
+    </div>
+  </main>
+</Base>

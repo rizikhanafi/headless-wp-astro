@@ -1,0 +1,54 @@
+---
+import type { ContentItem } from '../lib/types';
+
+interface Props {
+  project: ContentItem;
+  variant?: 'work' | 'archive';
+}
+
+const { project, variant = 'archive' } = Astro.props;
+const terms = project.terms;
+const isWork = variant === 'work';
+---
+
+<div
+  class:list={[
+    'wp-block-group',
+    'wp-block-post',
+    isWork ? 'mp-work-card js-reveal js-project' : 'mp-archive-card js-reveal js-project',
+    ...terms.map((term) => `project_type-${term.slug}`),
+  ]}
+  data-type={terms[0]?.slug ?? ''}
+>
+  <a href={project.url} aria-label={`View ${project.title}`}>
+    <figure
+      class:list={[
+        'wp-block-image',
+        'size-full',
+        isWork ? 'mp-work-card__media' : 'mp-archive-card__media',
+      ]}
+    >
+      {project.image && (
+        <img
+          src={project.image.url}
+          srcset={project.image.srcset}
+          alt={project.image.alt || project.title}
+          width={project.image.width}
+          height={project.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </figure>
+  </a>
+  <div class:list={['wp-block-group', isWork ? 'mp-work-card__meta' : 'mp-archive-card__meta']}>
+    <h2 class:list={['wp-block-heading', isWork ? 'mp-work-card__title' : 'mp-archive-card__title']}>
+      <a href={project.url}>{project.title}</a>
+    </h2>
+    {terms.length > 0 && (
+      <div class:list={[isWork ? 'mp-work-card__type' : 'mp-archive-card__type']}>
+        {terms.map((term) => term.name).join(', ')}
+      </div>
+    )}
+  </div>
+</div>

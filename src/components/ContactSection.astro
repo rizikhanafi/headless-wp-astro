@@ -1,0 +1,41 @@
+<section class="wp-block-group alignfull mp-contact" aria-label="Project inquiry" id="contact">
+  <div class="wp-block-group mp-contact__inner">
+    <h2 class="wp-block-heading has-text-align-center mp-contact__title js-reveal">Tell us your project</h2>
+    <p class="has-text-align-center has-muted-color has-text-color mp-contact__sub js-reveal">
+      Have something in mind? Send a few details and we'll get back to you.
+    </p>
+    <form class="mp-contact__form js-contact-form" action="#" method="post">
+      <div class="mp-contact__row">
+        <label class="mp-field">
+          <span class="mp-field__label">Name</span>
+          <input class="mp-field__input" type="text" name="name" placeholder="Name" autocomplete="name" required />
+        </label>
+        <label class="mp-field">
+          <span class="mp-field__label">Email</span>
+          <input class="mp-field__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+      </div>
+      <div class="mp-contact__row">
+        <label class="mp-field">
+          <span class="mp-field__label">Project type</span>
+          <input class="mp-field__input" type="text" name="project" placeholder="Branding, web, photography…" />
+        </label>
+        <label class="mp-field">
+          <span class="mp-field__label">Budget</span>
+          <input class="mp-field__input" type="text" name="budget" placeholder="Rough range" />
+        </label>
+      </div>
+      <label class="mp-field mp-field--full">
+        <span class="mp-field__label">Tell us more</span>
+        <textarea class="mp-field__input mp-field__textarea" name="message" rows="3" placeholder="A few lines about your project"></textarea>
+      </label>
+      <div class="mp-contact__actions">
+        <button class="mp-contact__submit" type="submit">
+          <span>Send inquiry</span>
+          <span class="mp-contact__arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="mp-contact__status js-contact-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>

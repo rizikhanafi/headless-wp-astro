@@ -1,0 +1,14 @@
+---
+/**
+ * Renders HTML produced by the WordPress editor (`content.rendered`).
+ * WordPress content is trusted editorial content; if you accept untrusted
+ * HTML, sanitise it on the server before passing it here.
+ */
+interface Props {
+  html: string;
+  class?: string;
+}
+const { html, class: className = '' } = Astro.props;
+---
+
+<div class:list={['mp-portable', className]} set:html={html} />

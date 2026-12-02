@@ -1,0 +1,64 @@
+---
+import { getAllPortfolio } from '../../lib/wordpress';
+import type { ContentItem } from '../../lib/types';
+import { formatDate } from '../../lib/wordpress';
+import RichContent from '../../components/RichContent.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getAllPortfolio(100);
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      previous: index > 0 ? projects[index - 1] : null,
+      next: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: ContentItem;
+  previous: ContentItem | null;
+  next: ContentItem | null;
+}
+
+const { project, previous, next } = Astro.props;
+const date = formatDate(project.date);
+---
+
+<Base title={project.title} description={project.excerpt} image={project.image?.url}>
+  <main class="wp-block-group mp-single">
+    <div class="wp-block-group mp-single__inner">
+      <p class="mp-single__back"><a href="/portfolio/">← All work</a></p>
+      {project.terms.length > 0 && (
+        <div class="mp-single__type">
+          {project.terms.map((term, i) => (
+            <Fragment><a href={`/portfolio#${term.slug}`}>{term.name}</a>{i < project.terms.length - 1 ? ', ' : ''}</Fragment>
+          ))}
+        </div>
+      )}
+      <h1 class="wp-block-heading mp-single__title">{project.title}</h1>
+      {date && <p class="mp-single__date">{date}</p>}
+      {project.image && (
+        <figure class="wp-block-image size-full mp-single__media">
+          <img
+            src={project.image.url}
+            srcset={project.image.srcset}
+            alt={project.image.alt || project.title}
+            width={project.image.width}
+            height={project.image.height}
+          />
+        </figure>
+      )}
+      {project.excerpt && <p class="mp-single__summary">{project.excerpt}</p>}
+      <div class="wp-block-group mp-single__body">
+        <RichContent html={project.content} />
+      </div>
+      <div class="wp-block-group mp-single__nav">
+        {previous && <a class="mp-single__nav-button" href={previous.url} rel="prev">← Previous</a>}
+        {next && <a class="mp-single__nav-button" href={next.url} rel="next">Next →</a>}
+      </div>
+    </div>
+  </main>
+</Base>
